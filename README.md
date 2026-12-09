@@ -12,6 +12,7 @@ Phần mềm quản lý tiệm bánh theo đơn đặt trước. F01 quản lý 
     py -3.12 -m venv .venv
     .\.venv\Scripts\Activate.ps1
     python -m pip install -r requirements.txt
+    flask --app app init-db
     python app.py
 
 3. Mở http://127.0.0.1:5000. Nếu PowerShell chặn kích hoạt môi trường, có thể chạy trực tiếp `.venv\Scripts\python.exe app.py` sau khi cài thư viện bằng `.venv\Scripts\python.exe -m pip install -r requirements.txt`.
@@ -26,11 +27,12 @@ Phần mềm quản lý tiệm bánh theo đơn đặt trước. F01 quản lý 
     python3 -m venv .venv
     source .venv/bin/activate
     python3 -m pip install -r requirements.txt
+    flask --app app init-db
     python3 app.py
 
 Mở Chrome tại http://127.0.0.1:5000. Mỗi lần chạy sau, mở terminal tại folder, kích hoạt .venv rồi chạy python3 app.py. Dừng bằng Ctrl+C.
 
-DB demo có sẵn ở data/tiembanh.db. Ứng dụng không ghi đè khi mở lại. Để tạo DB demo mới khi chưa có file, chạy flask --app app init-db. Giữ bản sao database hiện hành trước khi thay đổi file.
+Database không được đưa lên GitHub. Chạy `flask --app app init-db` một lần sau khi cài thư viện để tạo database demo. Lệnh giữ nguyên database nếu đã có; không chạy lại bằng dữ liệu đang sử dụng nếu chưa sao lưu.
 
 ## Tài khoản demo
 
@@ -56,7 +58,7 @@ Các mật khẩu demo đã băm trong DB. Chủ tiệm có Danh mục bánh, B�
 
     python3 -m pytest tests/ -v
 
-Tests tạo DB riêng trong thư mục tạm. Bộ 48 kịch bản và kết quả nằm trong docs/testing/KichBan_KiemThu_BTLMIS.xlsx. Nhật ký máy đọc ở test_logs/results.xml. Có 44 kịch bản đạt và 4 kịch bản cần trình duyệt để hoàn tất. Xem Test_Report.md.
+Tests tạo DB riêng trong thư mục tạm. Bộ 48 kịch bản và kết quả nằm trong docs/testing/KichBan_KiemThu_BTLMIS.xlsx. Lần chạy trước đạt 75 bài pytest, 3 bài bỏ qua; bốn kịch bản cần kiểm tra bằng trình duyệt được ghi trong docs/testing/Test_Report.md.
 
 Kịch bản thuyết trình 10–12 phút ở docs/Demo_Guide.md. Script python3 scripts/demo_flow.py chạy luồng thật qua localhost khi app.py đang mở. Script ghi thêm hai đơn demo có chủ đích, giữ cùng mã đơn xuyên suốt và tạo log demo_http.json. Chỉ dùng trên DB demo.
 
@@ -103,3 +105,4 @@ Khi Render hỏi các biến bí mật, nhập `OWNER_USERNAME` và `OWNER_INITI
 
 GitHub Actions tự chạy bộ pytest sau mỗi lần push hoặc tạo pull request. Bốn ca cần trình duyệt vẫn phải kiểm tra thủ công theo `docs/testing/Test_Report.md`.
 
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
